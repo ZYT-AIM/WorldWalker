@@ -1,0 +1,3 @@
+[submodule "third_party/pi-agent"]
+	path = third_party/pi-agent
+	url = ../pi-agent.git
