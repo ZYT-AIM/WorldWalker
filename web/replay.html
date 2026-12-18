@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据回放 · WorldWalker</title>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/replay.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('vln.theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="/">◈ <strong>VLN 导航控制台</strong></a>
+  <nav aria-label="页面"><a href="/">实时导航</a><a class="active" href="/replay" aria-current="page">数据回放</a></nav>
+  <span class="grow"></span><span class="subtle" id="total">正在读取数据目录…</span>
+  <button id="theme" title="切换主题">◐</button>
+</header>
+<main class="replay-layout">
+  <aside class="library">
+    <div class="library-head"><span class="eyebrow">已采集轨迹</span><h1>浏览数据</h1>
+      <label>数据集<select id="dataset" aria-label="数据集"></select></label>
+      <div class="filter-row">
+        <label>模型<select id="model" aria-label="模型"><option value="">全部模型</option></select></label>
+        <label>地图<select id="map" aria-label="地图"><option value="">全部</option><option value="true">有地图</option><option value="false">无地图</option></select></label>
+      </div>
+      <input id="search" type="search" placeholder="搜索指令、场景或回合 ID" aria-label="搜索回合">
+      <p class="subtle" id="count"></p>
+    </div>
+    <div id="episodes" class="episode-list" aria-label="回合列表"></div>
+    <div class="pagination"><button id="prev">← 上一页</button><span id="page"></span><button id="next">下一页 →</button></div>
+  </aside>
+  <section class="workspace">
+    <div class="episode-head">
+      <div id="tags" class="tags"><span class="tag">请选择回合</span></div>
+      <h2 id="instruction">让采集过程重新可见</h2>
+      <p id="metadata" class="subtle">选择一条轨迹，查看模型输出与移动过程。</p>
+    </div>
+    <div class="stage">
+      <canvas id="view" width="640" height="480" aria-label="轨迹重渲染画面"></canvas>
+      <span class="stage-label" id="view-label">轨迹重渲染</span>
+      <div id="stage-status" class="stage-status">从左侧选择回合</div>
+      <button id="fullscreen" class="fullscreen" title="全屏画面">⛶</button>
+    </div>
+    <div class="transport">
+      <div class="progress-row"><input type="range" id="scrub" min="0" max="1" value="0" step="1" disabled aria-label="回放进度"><span id="clock">0:00 / 0:00</span></div>
+      <div class="transport-row">
+        <button id="restart" disabled title="从头回放">↺</button><button class="primary" id="play" disabled>▶ 播放</button>
+        <select id="speed" aria-label="播放倍速"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="0.5">0.5×</option></select>
+        <label class="follow" title="先缓存容量范围内的后续画面，再开始或恢复播放；取消勾选可立即播放"><input type="checkbox" id="wait-cache">缓存后播放</label>
+        <span class="subtle" id="buffer"></span><span class="grow"></span><span class="subtle">24 fps · 补帧回放</span>
+      </div>
+    </div>
+    <div class="support-panels">
+      <section class="support"><h3>已走轨迹 <span class="subtle">俯视投影</span></h3><div class="support-media"><canvas id="trail" width="420" height="315" aria-label="已走轨迹俯视图"></canvas></div></section>
+      <section class="support"><h3>归档观察图 <span class="subtle" id="original-label">原始记录</span></h3><div class="support-media observation"><img id="original" alt="当前工具返回的原始观察图" hidden><p id="original-empty" class="subtle">暂无观察图</p></div></section>
+    </div>
+    <div class="cache-settings">
+    <label class="cache-budget">浏览器缓存
+      <select id="cache-budget" aria-label="浏览器缓存容量"><option value="256">256 MiB</option><option value="512">512 MiB</option><option value="1024" selected>1 GiB</option><option value="2048">2 GiB</option></select>
+    </label>
+    <p class="subtle" id="disk-cache" aria-live="polite"></p>
+    </div>
+    <details class="provenance"><summary>回放与对齐说明</summary><p>模型文字按原始归档逐字展示，播放节奏经过压缩；不是实时模型推理。画面按记录位姿和实际相机重新渲染，中间帧采用位置插值与朝向插值；保留原始轨迹点，不重新执行移动动作。</p><p id="camera"></p><p id="warnings"></p></details>
+  </section>
+  <aside class="transcript">
+    <div class="transcript-head"><div><span class="eyebrow">原始模型输出</span><h2>思考与行动</h2></div><label class="follow"><input type="checkbox" id="follow" checked>跟随</label></div>
+    <p class="transcript-note">快速流式展示 · 点击消息定位回放</p>
+    <div id="messages" aria-label="模型输出"></div>
+  </aside>
+</main>
+<div id="error" role="alert" hidden></div>
+<script type="module" src="/static/js/replay/app.js"></script>
+</body></html>

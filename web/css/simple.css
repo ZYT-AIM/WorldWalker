@@ -1,0 +1,66 @@
+/* 精简页共用原控制台的拖动/缩放，布局单独保存。 */
+.simple-page { height: 100dvh; }
+#simple-workbench { flex: 1; min-height: 0; display: flex; position: relative; }
+.simple-page #dock { padding: 12px; }
+.simple-page .dk-group { border-radius: 10px; box-shadow: none; }
+.simple-page .dk-tabs { min-height: 37px; align-items: center; padding-bottom: 3px; flex-wrap: wrap; }
+.simple-page .dk-tools { gap: 6px; padding-bottom: 0; }
+.simple-page .pv-stage { padding: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.simple-page .pv-stage img { border-radius: 0; min-width: 0; min-height: 0; object-fit: contain; }
+.simple-page .pv-tag { display: none; }
+.simple-page .pv-foot { font-size: 10px; padding: 6px 9px; }
+.simple-scenes { padding: 10px 14px; }
+.simple-scenes .advanced-settings, .simple-scenes #asset-desc { display: none !important; }
+.simple-scenes .row { flex-wrap: wrap; gap: 7px; }
+.simple-scenes #scene { min-width: 100px; flex: 1; }
+.simple-scenes #ep { width: 72px; flex: 0 0 72px; }
+.simple-scenes #ep.labeled-episode { width: auto; min-width: 140px; flex: 1 1 180px; }
+.task-content { padding: 10px 14px; }
+.subtle { color: var(--dim); font-size: 11px; }
+.task-content p { margin: 0; }
+.task-content #episode-status { margin-bottom: 6px; }
+.task-content .task-text { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.6; }
+/* 新会话按钮：主操作实心蓝，清空工作区使用暖色描边。 */
+.simple-page .session-tool {
+  height: 29px; font-size: 11px; font-weight: 600; padding: 0 10px; border-radius: 7px;
+  border: 1px solid #1d4ed8; background: #2563eb; color: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / .12);
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.simple-page .session-tool:hover:not(:disabled) { background: #1d4ed8; filter: none; }
+.simple-page .session-tool#workspace-reset { background: #fff7ed; color: #9a3412; border-color: #fdba74; box-shadow: none; }
+.simple-page .session-tool#workspace-reset:hover:not(:disabled) { background: #ffedd5; border-color: #fb923c; }
+.simple-page .session-tool:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+.simple-page .session-tool:disabled { opacity: 1; background: #dbe5f4; color: #465975; border-color: #bdcce0; box-shadow: none; }
+.simple-page .session-tool#workspace-reset:disabled { background: #f4ede5; color: #75604c; border-color: #d8c8b8; }
+html[data-theme="dark"] .simple-page .session-tool#workspace-reset { background: #35271c; color: #fdba74; border-color: #995e2e; }
+html[data-theme="dark"] .simple-page .session-tool#workspace-reset:hover:not(:disabled) { background: #49301e; border-color: #fb923c; }
+html[data-theme="dark"] .simple-page .session-tool:disabled { background: #26374f; color: #acbfd9; border-color: #425773; }
+html[data-theme="dark"] .simple-page .session-tool#workspace-reset:disabled { background: #302b25; color: #c1ab94; border-color: #625244; }
+.simple-page .terminal-host { padding: 12px; }
+.simple-page .terminal-pane { overflow: hidden; }
+/* 地图默认靠近前视角，可以拖到整个工作台。 */
+.simple-minimap {
+  touch-action: none; user-select: none;
+  position: absolute; right: 16px; bottom: 16px; z-index: 3;
+  width: clamp(180px, 21vw, 280px); height: clamp(180px, 21vw, 280px);
+  max-width: 45%; max-height: 42%; display: flex; flex-direction: column;
+  overflow: hidden; border: 1px solid rgb(255 255 255 / .32); border-radius: 14px;
+  background: rgb(17 24 39 / .88); color: #f8fafc;
+  box-shadow: 0 5px 22px rgb(0 0 0 / .35); backdrop-filter: blur(8px);
+}
+.simple-minimap.is-expanded { width: 420px; height: 420px; max-width: 65%; max-height: 70%; }
+.minimap-heading { display: flex; align-items: center; justify-content: space-between; padding: 5px 9px; font-size: 11px; flex: 0 0 auto; cursor: grab; touch-action: none; user-select: none; }
+.simple-minimap.is-dragging .minimap-heading { cursor: grabbing; }
+.simple-minimap #minimap-size { height: 23px; padding: 0 7px; background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .2); color: #f8fafc; }
+.simple-minimap > .dk-pane { position: relative; inset: auto; min-height: 0; flex: 1; overflow: hidden; }
+.simple-minimap .pv-foot { display: none; }
+.simple-page .simple-minimap .pv-stage { background: transparent; }
+.simple-page .simple-minimap img { background: transparent; }
+.simple-page .simple-minimap .pv-stage img { cursor: grab; -webkit-user-drag: none; }
+.simple-page .simple-minimap.is-dragging .pv-stage img { cursor: grabbing; }
+@media (max-width: 760px) {
+  .simple-page #dock { padding: 6px; overflow: auto; }
+  .simple-page #dock > .dk-split { min-width: 720px; }
+  .simple-page #top { gap: 6px; }
+}

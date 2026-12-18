@@ -1,0 +1,22 @@
+{
+  "WorldWalker-35B-A3B": {
+    "profile": "qwen36-35b-test",
+    "path": "WorldWalker-35B-A3B",
+    "dataset": "WorldWalker"
+  },
+  "WorldWalker-122B-A10B": {
+    "profile": "qwen35-122b-test",
+    "path": "WorldWalker-122B-A10B",
+    "dataset": "WorldWalker"
+  },
+  "WorldWalker-SFT-35B-A3B": {
+    "profile": "qwen36-35b-test",
+    "path": "WorldWalker-SFT-35B-A3B",
+    "dataset": "WorldWalker-SFT"
+  },
+  "WorldWalker-SFT-122B-A10B": {
+    "profile": "qwen35-122b-test",
+    "path": "WorldWalker-SFT-122B-A10B",
+    "dataset": "WorldWalker-SFT"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "defaultProvider": "sglang-local",
+  "defaultModel": "qwen3.6-35b-a3b",
+  "defaultThinkingLevel": "medium",
+  "enabledModels": [
+    "remote-models/gpt-6-astra:medium",
+    "remote-models/gpt-6.1-sol:medium",
+    "remote-api/gpt-6-astra:medium",
+    "remote-api/gpt-6.1-sol:medium",
+    "remote-models/deepseek-v4.1-flash-1017:high",
+    "sglang-local/qwen3.6-35b-a3b:medium",
+    "sglang-local/qwen3.5-122b-a10b:medium",
+    "sglang-local/*"
+  ],
+  "extensions": [
+    "!**",
+    "+extensions/project-models.ts",
+    "+extensions/agent-result.ts"
+  ],
+  "skills": [
+    "!**",
+    "+skills/vln-visual-reference"
+  ],
+  "prompts": [
+    "!**"
+  ],
+  "themes": [
+    "!**"
+  ],
+  "packages": [],
+  "enableSkillCommands": false,
+  "retry": {
+    "enabled": true,
+    "maxRetries": 10,
+    "baseDelayMs": 2000,
+    "maxBackoffMs": 32000,
+    "provider": {
+      "timeoutMs": 1800000
+    }
+  },
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 65536,
+    "keepRecentTokens": 20000
+  },
+  "httpIdleTimeoutMs": 1800000
+}

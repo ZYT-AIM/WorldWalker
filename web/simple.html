@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorldWalker · 精简导航</title>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/dock.css">
+<link rel="stylesheet" href="/static/css/panels.css">
+<link rel="stylesheet" href="/static/css/multi-view.css">
+<link rel="stylesheet" href="/static/vendor/xterm/xterm.css">
+<link rel="stylesheet" href="/static/css/simple.css">
+<script>
+try { const theme = localStorage.getItem('vln.theme');
+  if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+} catch (_) {}
+</script>
+</head>
+<body class="simple-page">
+<header id="top">
+  <div class="brand"><h1>导航工作台</h1></div>
+  <nav class="page-tabs" aria-label="页面"><a class="active" href="/static/simple.html" aria-current="page">精简导航</a><a href="/">完整控制台</a><a href="/replay">数据回放</a></nav>
+  <span class="grow"></span><span class="pill" id="state">连接中…</span>
+  <select class="pill" id="view-mode" aria-label="视角模式">
+    <option value="1">单视角</option><option value="3">三视角</option><option value="4">四视角</option>
+  </select>
+  <button class="icon" id="btn-lock" title="锁定前端">🔓</button>
+  <button class="icon" id="btn-theme" title="切换深色 / 浅色">🌙</button>
+  <button class="icon" id="btn-layout" title="恢复默认布局">⛶</button>
+</header>
+<div id="simple-workbench">
+  <main id="dock" aria-label="可拖动导航面板"><div id="boot">正在连接控制台…</div></main>
+</div>
+<div id="dk-ghost" hidden></div>
+<div id="dk-drop" hidden></div>
+<script src="/static/vendor/xterm/xterm.js"></script>
+<script type="module" src="/static/js/simple.js"></script>
+</body>
+</html>

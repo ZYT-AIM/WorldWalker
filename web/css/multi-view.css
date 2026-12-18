@@ -1,0 +1,14 @@
+/* A half-height row gap keeps the full-width 4:3 tiles in a square overall. */
+.four-view-stage { display: block; overflow-y: auto; }
+.four-view-grid {
+  width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+.four-view-tile { position: relative; aspect-ratio: 4 / 3; min-width: 0; min-height: 0; overflow: hidden; border-radius: 5px; }
+.four-view-front { grid-column: 1 / -1; }
+.four-view-back { background: #000; }
+.four-view-tile > img { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.four-view-label {
+  position: absolute; top: 6px; left: 6px; pointer-events: none;
+  padding: 2px 7px; border-radius: 4px; color: white; background: rgb(17 24 39 / .75);
+}

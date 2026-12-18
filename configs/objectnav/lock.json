@@ -1,0 +1,35 @@
+{
+  "format": "habitat-objectnav-official-v1",
+  "datasets": {
+    "hm3d_v2": {
+      "train": {
+        "episodes": 7196434,
+        "shards": 145
+      },
+      "val": {
+        "episodes": 1000,
+        "shards": 36
+      }
+    },
+    "hm3d_ovon": {
+      "train": {
+        "episodes": 6911470,
+        "shards": 145
+      },
+      "val_unseen": {
+        "episodes": 3000,
+        "shards": 36
+      }
+    }
+  },
+  "archives": {
+    "hm3d_v2": {
+      "url": "https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip",
+      "sha256": "f551a0d8560804dc385c52f9aedb646c70917da36c1902d848b4fbc1615515d0"
+    },
+    "hm3d_ovon": {
+      "url": "https://huggingface.co/datasets/nyokoyama/hm3d_ovon/resolve/f04c75812660b9464bc62ce5d50912cdd8c5ffcd/hm3d.tar.gz",
+      "sha256": "ae68e49a26a0dec27e42d77f15407753095c956c0595a05ef4e08aea119c2f71"
+    }
+  }
+}

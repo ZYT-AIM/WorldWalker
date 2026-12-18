@@ -1,0 +1,18 @@
+{
+  "sources": [],
+  "asset_roots": {
+    "vln": "/opt/worldwalker/assets/data/scene_datasets/mp3d",
+    "objectnav": "/opt/worldwalker/assets/scene_datasets"
+  },
+  "vln_camera": {
+    "width": 640,
+    "height": 480,
+    "hfov_deg": 120.0,
+    "camera_height_m": 1.25
+  },
+  "vln_config_sha256": "681c82dd6c9f4064f3e7aacf440ac1b7e205c1fc29860d18b158c57b321b055d",
+  "cache": {
+    "root": "/opt/worldwalker/cache/trace-replay",
+    "limit_bytes": 10737418240
+  }
+}

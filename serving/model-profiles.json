@@ -1,0 +1,42 @@
+{
+  "qwen36-35b": {
+    "model_path": "Qwen3.6-35B-A3B",
+    "model_id": "qwen3.6-35b-a3b",
+    "port": 5002,
+    "tp_size": 8,
+    "context_length": 262144,
+    "mem_fraction_static": 0.8,
+    "launcher": "sglang/start-qwen3.6-35b-a3b.sh"
+  },
+  "qwen35-122b": {
+    "chat_template": "sglang/templates/qwen3.5-122b-preserve-thinking.jinja",
+    "model_path": "Qwen3.5-122B-A10B",
+    "model_id": "qwen3.5-122b-a10b",
+    "port": 5001,
+    "tp_size": 8,
+    "context_length": 262144,
+    "mem_fraction_static": 0.8,
+    "launcher": "sglang/start-qwen3.5-122b-a10b.sh"
+  },
+  "qwen36-35b-test": {
+    "model_path": "",
+    "model_id": "qwen3.6-35b-a3b-test",
+    "port": 5002,
+    "tp_size": 8,
+    "context_length": 262144,
+    "mem_fraction_static": 0.8,
+    "launcher": "sglang/start-qwen3.6-35b-a3b.sh",
+    "checkpoint_model": true
+  },
+  "qwen35-122b-test": {
+    "chat_template": "sglang/templates/qwen3.5-122b-preserve-thinking.jinja",
+    "model_path": "",
+    "model_id": "qwen3.5-122b-a10b-test",
+    "port": 5001,
+    "tp_size": 8,
+    "context_length": 262144,
+    "mem_fraction_static": 0.8,
+    "launcher": "sglang/start-qwen3.5-122b-a10b.sh",
+    "checkpoint_model": true
+  }
+}

@@ -1,0 +1,57 @@
+# @package _global_
+
+defaults:
+  - /habitat: habitat_config_base
+  - /habitat/task: vln_r2r
+  - /habitat/simulator/agents@habitat.simulator.agents.main_agent: agent_base
+  - /habitat/simulator/sim_sensors@habitat.simulator.agents.main_agent.sim_sensors.rgb_sensor: rgb_sensor
+  - /habitat/simulator/sim_sensors@habitat.simulator.agents.main_agent.sim_sensors.depth_sensor: depth_sensor
+  - /habitat/dataset/vln: mp3d_r2r
+  - /habitat/task/lab_sensors:
+    - gps_sensor
+    - compass_sensor
+  - _self_
+
+habitat:
+  environment:
+    max_episode_steps: 0
+    iterator_options:
+      max_scene_repeat_steps: 50000
+      shuffle: False
+  simulator:
+    agents:
+      main_agent:
+        sim_sensors:
+          rgb_sensor:
+            width: 640
+            height: 480
+            hfov: 120
+          depth_sensor:
+            width: 640
+            height: 480
+            hfov: 120
+            min_depth: 0.0
+            max_depth: 10.0
+            normalize_depth: False
+    forward_step_size: 0.25
+    turn_angle: 30
+    habitat_sim_v0:
+      gpu_device_id: -1
+      allow_sliding: True
+  task:
+    measurements:
+      distance_to_goal:
+        type: DistanceToGoal
+        distance_to: POINT
+      success:
+        type: Success
+        success_distance: 3.0
+      spl:
+        type: SPL
+      oracle_navigation_error:
+        type: RouteMinDistance
+  dataset:
+    type: R2RVLN-v1
+    split: val_unseen
+    scenes_dir: scene_datasets/
+    data_path: datasets/r2r/{split}/{split}.json.gz
