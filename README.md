@@ -1,11 +1,12 @@
-<p align="center">
-  <a href="README.md"><strong>English</strong></a> | <a href="README_CN.md">简体中文</a>
-</p>
-
 <div align="center">
 <a href="https://arxiv.org/abs/2612.30215"><img src="https://img.shields.io/badge/Paper-arXiv-red.svg?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper"></a>
 <a href="https://huggingface.co/collections/ZYT-AI/worldwalker"><img src="https://img.shields.io/badge/Model-Hugging_Face-yellow.svg?style=for-the-badge&logo=huggingface&logoColor=%23FFD21E" alt="Model"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
 </div>
+
+<p align="center">
+  <a href="README.md"><strong>English</strong></a> | <a href="README_CN.md">简体中文</a>
+</p>
 
 This repository contains the code for the paper *[WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents](https://arxiv.org/abs/2612.30215)*.
 
