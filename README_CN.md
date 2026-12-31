@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="README.md">English</a> | <a href="README_CN.md"><strong>简体中文</strong></a>
+</p>
+
+<div align="center">
+<a href="https://arxiv.org/abs/2612.30215"><img src="https://img.shields.io/badge/Paper-arXiv-red.svg?style=for-the-badge&logo=arxiv&logoColor=white" alt="论文"></a>
+<a href="https://huggingface.co/collections/ZYT-AI/worldwalker"><img src="https://img.shields.io/badge/Model-Hugging_Face-yellow.svg?style=for-the-badge&logo=huggingface&logoColor=%23FFD21E" alt="模型"></a>
+</div>
+
 本仓库提供论文《[WorldWalker：作为通用智能体子任务的具身导航](https://arxiv.org/abs/2612.30215)》的代码。
 
 强化学习训练代码见 [verl-WorldWalker](https://github.com/ZYT-AIM/verl-WorldWalker)。
