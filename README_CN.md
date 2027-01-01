@@ -16,6 +16,6 @@ AI 时代，我们写了一份简短的 README，相信你的 AI Agent 能写出
 
 ## 🔥 更新动态
 
-- `[2026 年 12 月 31 日]` 我们发布了通用机器人移动系统 [ZYT-MoBoT-0.5](https://zyt-aim.github.io/ZYT-MoBoT-0.5/)，附真机演示视频。
+- `[2026 年 12 月 31 日]` 我们发布了通用机器人移动系统 [ZYT-MoBoT-0.5](https://arxiv.org/abs/2612.50262)，[项目主页](https://zyt-aim.github.io/ZYT-MoBoT-0.5/)附有真机演示视频。
 - `[2026 年 12 月 21 日]` 我们在 Hugging Face 上发布了 [WorldWalker 模型权重](https://huggingface.co/collections/ZYT-AI/worldwalker)。
 - `[2026 年 12 月 18 日]` 我们在 arXiv 上发布了 [WorldWalker 论文](https://arxiv.org/abs/2612.30215)，并开源了[代码](https://github.com/ZYT-AIM/WorldWalker)。
