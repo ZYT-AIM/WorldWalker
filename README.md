@@ -12,7 +12,7 @@ This repository contains the code for the paper *[WorldWalker: Embodied Navigati
 
 For reinforcement learning training code, see [verl-WorldWalker](https://github.com/ZYT-AIM/verl-WorldWalker).
 
-It’s the age of AI, so we kept this README short. We bet your AI agent can write one that suits you better.
+It’s the age of AI, so we kept this README short. We bet your AI agent can write one that suits you better. 😉
 
 ## 🔥 Updates
 

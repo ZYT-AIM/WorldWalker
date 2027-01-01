@@ -12,7 +12,7 @@
 
 强化学习训练代码见 [verl-WorldWalker](https://github.com/ZYT-AIM/verl-WorldWalker)。
 
-AI 时代，我们写了一份简短的 README，相信你的 AI Agent 能写出一份更适合你的。
+AI 时代，我们写了一份简短的 README，相信你的 AI Agent 能写出一份更适合你的。😉
 
 ## 🔥 更新动态
 
